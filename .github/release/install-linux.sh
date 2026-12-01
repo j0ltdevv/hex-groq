@@ -344,7 +344,7 @@ explain_unrunnable() {
 # The pipeline's status is awk's, so an executable that cannot start shows up
 # as an empty version.
 reported_version=$("$artifact_path" --version 2>/dev/null \
-  | awk 'NF { value=$NF } END { print value }') || true
+  | awk 'match($0, /[0-9]+\.[0-9]+\.[0-9]+/) { print substr($0, RSTART, RLENGTH); exit }') || true
 if [ -z "$reported_version" ]; then
   explain_unrunnable
 fi
