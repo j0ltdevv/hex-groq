@@ -91,10 +91,14 @@ write it.
 
 | Platform | Requirements | Supported source path |
 | --- | --- | --- |
-| **Linux x86_64 / ARM64** | Rust stable, C/C++ toolchain, CMake, ALSA/PipeWire compatibility, OpenBLAS, X11/Wayland development libraries, and a real Vulkan driver. Arch package list: [`docs/linux.md`](docs/linux.md#install-from-source). | `./scripts/install-linux.sh` or `cargo build --release --bin hex` |
+| **Linux x86_64 / ARM64** | Rust stable, C/C++ toolchain, CMake, ALSA/PipeWire compatibility, OpenBLAS, X11/Wayland development libraries, and a real Vulkan driver. Arch and Debian/Ubuntu package lists: [`docs/linux.md`](docs/linux.md#install-from-source). | `./scripts/install-linux.sh` or `cargo build --release --bin hex` |
 | **Windows x64** | Windows 10/11, Visual Studio C++ Build Tools, CMake, stable MSVC Rust, Vulkan SDK. | `powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1`, then `cargo build --release --bin hex` |
 | **Windows ARM64** | Visual Studio clang-cl and Ninja; follow the ARM64 flags in [`docs/windows.md`](docs/windows.md#requirements-for-source-builds). | Same setup, then the documented ARM64 build command |
 | **macOS** | macOS 15+, Xcode 26 / command-line tools, stable Rust, and the native dependencies listed in [`docs/macos.md`](docs/macos.md). | `scripts/build-app.sh`; use `HEX_RELEASE_UNSIGNED=1` for an unsigned local bundle. Upstream signing/notarization tooling is not a fork release path. |
+
+On Debian/Ubuntu, a source build needs at least `build-essential cmake pkg-config
+libssl-dev libasound2-dev libxkbcommon-dev`; the full package list is in
+[`docs/linux.md`](docs/linux.md#install-from-source).
 
 `.cargo/config.toml` forces `HEX_LOCAL_BUILD=1`, so the app identifies itself as a
 local source build and never installs an upstream update. When portability

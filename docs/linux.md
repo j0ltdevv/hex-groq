@@ -369,6 +369,18 @@ sudo pacman -S --needed base-devel git rustup python alsa-lib curl jq openssl xx
 rustup default stable
 ```
 
+On Debian/Ubuntu:
+
+```sh
+sudo apt install -y build-essential cmake pkg-config libssl-dev \
+  libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-dev libxcb1-dev \
+  libopenblas-dev libvulkan-dev vulkan-icd-loader wl-clipboard wtype
+rustup default stable
+```
+
+For a headless build host without Vulkan headers or OpenBLAS, the flags used to
+link the test binary are in [`docs/GROQ.md`](GROQ.md#verification-boundary).
+
 Build and install Hex as your desktop user:
 
 ```sh
